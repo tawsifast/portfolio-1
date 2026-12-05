@@ -9,6 +9,7 @@ export interface Project {
   technologies: string[];
   liveLink: string;
   githubClient: string;
+  githubServer?: string;
   challenges: string[];
   futurePlans: string[];
 }

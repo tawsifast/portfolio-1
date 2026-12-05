@@ -3,24 +3,25 @@ import { Project } from "../types/project";
 export const projects: Project[] = [
   {
     id: "1",
-    slug: "drive-fleet",
-    title: "DriveFleet - Central car rental",
+    slug: "marketa",
+    title: "Marketa - Multi-Vendor Marketplace",
     category: "web",
-    image: "/carImage.png",
-    shortDescription: "Discover your ideal vehicle through intelligent search and dynamic filtering.",
-    description: "Drive Fleet is a modern, secure car rental platform where users can easily browse, book, and rent vehicles online. With optimized search capabilities and real-time availability tracking, the platform reduces vehicle discovery time to under 1 second, enabling instant bookings and significantly improving the overall rental experience.",
-    technologies: ["Next.js", "JavaScript", "Tailwind CSS", "Framer Motion", "MongoDB", "Express", "Node.js"],
-    liveLink: "https://drive-fleet-zeta.vercel.app",
-    githubClient: "https://github.com/tawsifast/Drive-Fleet",
+    image: "/marketa.webp",
+    shortDescription: "A full-stack multi-vendor e-commerce marketplace connecting buyers, sellers, and admins in one ecosystem.",
+    description: "Marketa is a full-stack multi-vendor e-commerce marketplace where buyers, sellers, and administrators interact in a unified ecosystem. Buyers can search and filter products by category, manage wishlists and carts, leave verified reviews, pay securely with Stripe, and track orders in real time. Sellers get a dedicated dashboard to manage products, discounts, inventory, order fulfillment, and interactive revenue analytics, while administrators oversee user roles, account and product moderation, and platform-wide analytics.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Node.js", "Express.js", "MongoDB", "Better Auth", "Stripe"],
+    liveLink: "https://marketa-seven.vercel.app",
+    githubClient: "https://github.com/tawsifast/e-commerce",
+    githubServer: "https://github.com/tawsifast/e-commerce-server",
     challenges: [
-      "Implementing real-time availability tracking to prevent double bookings.",
-      "Optimizing search queries for fast vehicle discovery.",
-      "Building a date-range booking system that prevents conflicts and manages availability accurately."
+      "Designing role-based access control (RBAC) across Buyer, Seller, and Administrator workflows.",
+      "Integrating secure Stripe payments alongside real-time inventory control and multi-store order tracking.",
+      "Building interactive seller and platform-wide analytics dashboards with smooth, responsive UX."
     ],
     futurePlans: [
-      "Integrating a secure payment gateway for online transactions.",
-      "Adding user reviews and rating systems for vehicles.",
-      "Advanced car filtering with location-based search and availability calendar."
+      "Adding real-time buyer-seller messaging for order inquiries.",
+      "Introducing AI-powered personalized product recommendations.",
+      "Expanding multi-currency support and automated seller payout scheduling."
     ]
   },
   {

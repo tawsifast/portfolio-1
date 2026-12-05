@@ -122,10 +122,27 @@ export default async function ProjectDetails({ params }: ProjectDetailsProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      GitHub Repo
+                      {project.githubServer ? "GitHub Client Repo" : "GitHub Repo"}
                       <GithubIcon className="w-5 h-5" />
                     </a>
                   </Button>
+
+                  {project.githubServer && (
+                    <Button
+                      asChild
+                      variant="outline"
+                      className="w-full flex items-center justify-center gap-2 border border-white/20 py-3 rounded-xl font-medium text-white hover:bg-white/10 hover:border-white/40 hover:shadow-[0_0_15px_rgba(255,255,255,0.3)] transition-all duration-300 h-auto"
+                    >
+                      <a
+                        href={project.githubServer}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub Server Repo
+                        <GithubIcon className="w-5 h-5" />
+                      </a>
+                    </Button>
+                  )}
                 </div>
               </Card>
             </div>

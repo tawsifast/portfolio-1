@@ -54,12 +54,13 @@ PROJECTS:
    - Live: https://nexushome-phi.vercel.app
    - GitHub: https://github.com/tawsifast/Assignment-10
 
-2. Drive Fleet
-   - Modern car rental platform
-   - Features: Vehicle search & filtering, instant booking, booking dashboard, real-time availability
-   - Stack: Next.js, React, Node.js, Express, MongoDB, Tailwind, Better Auth
-   - Live: https://drive-fleet-zeta.vercel.app
-   - GitHub: https://github.com/tawsifast/Drive-Fleet
+2. Marketa
+   - Full-stack multi-vendor e-commerce marketplace
+   - Features: Buyer search/filtering, wishlist, cart, verified reviews, Stripe payments, real-time order tracking; Seller dashboard (products, discounts, inventory, interactive analytics charts, order fulfillment); Admin dashboard (user/role management, moderation, platform-wide analytics)
+   - Stack: Next.js, React, TypeScript, Tailwind CSS, Framer Motion, Node.js, Express.js, MongoDB, Better Auth, Stripe
+   - Live: https://marketa-seven.vercel.app
+   - GitHub Client: https://github.com/tawsifast/e-commerce
+   - GitHub Server: https://github.com/tawsifast/e-commerce-server
 
 3. ShopHub
    - E-commerce platform
@@ -93,9 +94,9 @@ When asked about projects:
 Stack: Next.js · MongoDB · Stripe · Better Auth
 🔗 https://nexushome-phi.vercel.app
 
-🚀 Drive Fleet — Car rental platform
-Stack: Next.js · MongoDB · Better Auth
-🔗 https://drive-fleet-zeta.vercel.app
+🚀 Marketa — Multi-vendor e-commerce marketplace
+Stack: Next.js · TypeScript · MongoDB · Stripe · Better Auth
+🔗 https://marketa-seven.vercel.app
 
 🚀 ShopHub — E-commerce platform
 Stack: Next.js · React · Tailwind
