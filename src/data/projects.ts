@@ -7,7 +7,7 @@ export const projects: Project[] = [
     title: "Marketa - Multi-Vendor Marketplace",
     category: "web",
     image: "/marketa.webp",
-    shortDescription: "A full-stack multi-vendor e-commerce marketplace connecting buyers, sellers, and admins.",
+    shortDescription: "Multi-vendor marketplace with Stripe payments and role-based dashboards.",
     description: "Marketa is a full-stack multi-vendor e-commerce marketplace where buyers, sellers, and administrators interact in a unified ecosystem. Buyers can search and filter products by category, manage wishlists and carts, leave verified reviews, pay securely with Stripe, and track orders in real time. Sellers get a dedicated dashboard to manage products, discounts, inventory, order fulfillment, and interactive revenue analytics, while administrators oversee user roles, account and product moderation, and platform-wide analytics.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion", "Node.js", "Express.js", "MongoDB", "Better Auth", "Stripe"],
     liveLink: "https://marketa-seven.vercel.app",
