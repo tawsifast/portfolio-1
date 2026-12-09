@@ -58,7 +58,7 @@ const Navbar = () => {
   }, []);
 
   return (
-    <header ref={headerRef} className="w-full py-4 md:py-6 px-6 md:px-8 sticky top-0 z-50 glass-card !bg-background-custom/40 border-b border-white/5">
+    <header ref={headerRef} className="w-full py-4 md:py-6 px-6 md:px-8 sticky top-0 z-50 glass-card bg-background-custom/40! border-b border-white/5">
       <div className="flex items-center justify-between">
         {/* Left: Profile Avatar */}
         <div className="flex items-center">
@@ -104,7 +104,7 @@ const Navbar = () => {
                 <MenuIcon className="w-6 h-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="glass-card !bg-background-custom/95 border-white/10 w-72">
+            <SheetContent side="right" className="glass-card bg-background-custom/95! border-white/10 w-72">
               <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
               <div className="flex flex-col space-y-2 pt-10">
                 {navLinks.map((link) => (

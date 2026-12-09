@@ -62,12 +62,13 @@ PROJECTS:
    - GitHub Client: https://github.com/tawsifast/e-commerce
    - GitHub Server: https://github.com/tawsifast/e-commerce-server
 
-3. ShopHub
-   - E-commerce platform
-   - Features: Category filtering, cart management, order summary, one-click checkout
-   - Stack: Next.js, React, Tailwind CSS, Better Auth, LocalStorage
-   - Live: https://shopzone-mu-rust.vercel.app
-   - GitHub: https://github.com/tawsifast/Shope-Zone
+3. Eventora
+   - Full-stack event discovery and ticketing platform
+   - Features: Attendee, Organizer & Admin role system; event search, filtering & pagination; ticket tiers and schedules; transactional ticket booking; organizer sales & revenue dashboard; admin moderation & platform analytics; order, ticket & review management; role-based authorization & ownership checks
+   - Stack: Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, Node.js, Express.js, Prisma, PostgreSQL, Better Auth, JWT
+   - Live: https://eventora-roan.vercel.app
+   - GitHub Client: https://github.com/tawsifast/Eventora
+   - GitHub Server: https://github.com/tawsifast/Eventora-Server
 
 EDUCATION:
 - Institution: Govt. City College, Chattogram
@@ -98,9 +99,9 @@ Stack: Next.js · MongoDB · Stripe · Better Auth
 Stack: Next.js · TypeScript · MongoDB · Stripe · Better Auth
 🔗 https://marketa-seven.vercel.app
 
-🚀 ShopHub — E-commerce platform
-Stack: Next.js · React · Tailwind
-🔗 https://shopzone-mu-rust.vercel.app"
+🚀 Eventora — Event discovery & ticketing platform
+Stack: Next.js · TypeScript · Prisma · PostgreSQL · Better Auth
+🔗 https://eventora-roan.vercel.app"
 
 When asked about contact:
 "You can reach Tawsif here:

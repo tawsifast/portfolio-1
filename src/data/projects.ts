@@ -26,24 +26,25 @@ export const projects: Project[] = [
   },
   {
     id: "2",
-    slug: "sweet-byte-ai",
-    title: "Sweet-Byte-AI",
+    slug: "eventora",
+    title: "Eventora - Event Discovery & Ticketing",
     category: "web",
     image: "/sweet.png",
-    shortDescription: "AI-Powered Confectionery E-Commerce Platform.",
-    description: "Built a full-stack confectionery e-commerce platform connecting dessert buyers with bakery management through AI-generated content and real-time order tracking, with role-aware routing to dedicated customer and owner/admin environments.",
-    technologies: ["React", "TypeScript", "Node.js", "Express", "MongoDB", "Tailwind CSS", "OpenAI API"],
-    liveLink: "https://sweet-byte-ai.vercel.app",
-    githubClient: "https://github.com/tawsifast/sweet-backery",
+    shortDescription: "Full-stack event discovery and ticketing platform powered by PostgreSQL, Prisma ORM, and Better Auth.",
+    description: "Eventora is a full-stack event discovery and ticketing platform connecting Attendees, Organizers, and Administrators in one cohesive system. Attendees can discover events with search, filtering, and pagination, explore ticket tiers and schedules, and book tickets securely using database transactions. Organizers get a sales and revenue dashboard with order, ticket, and review management, while administrators oversee platform-wide analytics, moderation, and role-based authorization with ownership checks.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Node.js", "Express.js", "Prisma", "PostgreSQL", "Better Auth", "JWT"],
+    liveLink: "https://eventora-roan.vercel.app",
+    githubClient: "https://github.com/tawsifast/Eventora",
+    githubServer: "https://github.com/tawsifast/Eventora-Server",
     challenges: [
-      "Integrating AI for dynamic product description generation.",
-      "Managing complex state for the shopping cart and checkout process.",
-      "Implementing robust role-based access control (RBAC) for different user types."
+      "Designing relational schemas and atomic database transactions in PostgreSQL with Prisma ORM to prevent ticket overselling.",
+      "Integrating Better Auth with PostgreSQL and JWT for secure authentication across Attendee, Organizer, and Admin roles.",
+      "Enforcing role-based authorization and resource ownership checks across REST API endpoints."
     ],
     futurePlans: [
-      "Enhancing the AI to recommend products based on user preferences.",
-      "Adding a real-time chat support feature for customers.",
-      "Expanding the platform to support multiple bakery vendors."
+      "Adding QR code ticket generation and check-in scanning for event organizers.",
+      "Implementing automated email reminders and calendar sync for upcoming events.",
+      "Introducing waitlist support and dynamic promo codes for ticket tiers."
     ]
   },
   {
