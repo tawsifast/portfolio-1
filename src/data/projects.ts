@@ -29,7 +29,7 @@ export const projects: Project[] = [
     slug: "eventora",
     title: "Eventora - Event Discovery & Ticketing",
     category: "web",
-    image: "/sweet.png",
+    image: "/Eventora Dashboard Showcase.webp",
     shortDescription: "Full-stack event platform with ticket booking and role-based management.",
     description: "Eventora is a full-stack event discovery and ticketing platform connecting Attendees, Organizers, and Administrators in one cohesive system. Attendees can discover events with search, filtering, and pagination, explore ticket tiers and schedules, and book tickets securely using database transactions. Organizers get a sales and revenue dashboard with order, ticket, and review management, while administrators oversee platform-wide analytics, moderation, and role-based authorization with ownership checks.",
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Node.js", "Express.js", "Prisma", "PostgreSQL", "Better Auth", "JWT"],
