@@ -13,7 +13,7 @@ export default function Home() {
     <main className="min-h-screen relative">
       <ParticlesBackground />
       <Navbar />
-      <div className="space-y-12 py-12">
+      <div className="space-y-12 py-12 relative z-10">
         <Hero />
         <About />
         <Skills />
