@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="prisma-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="50%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#6366F1" />
+    </linearGradient>
+  </defs>
+  <path
+    fill="url(#prisma-grad)"
+    d="M21.807 18.285L13.553.756a1.324 1.324 0 0 0-1.129-.754 1.31 1.31 0 0 0-1.213.621L2.201 15.174a1.314 1.314 0 0 0 .019 1.409l4.027 6.535a1.325 1.325 0 0 0 1.494.576l13.173-3.904a1.324 1.324 0 0 0 .893-1.505zm-2.467-.116l-9.988 2.96a.394.394 0 0 1-.5-.448L12.027 3.92a.395.395 0 0 1 .746-.09l7.107 13.79a.395.395 0 0 1-.54.549z"
+  />
+</svg>
