@@ -6,7 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
-import { Card } from "./ui/card";
+import GlowCard from "./ui/GlowCard";
 import { EASE_ENTRANCE, prefersReducedMotion } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -82,9 +82,9 @@ const Projects = () => {
             whileHover="hover"
             className="h-full"
           >
-            <Card className="project-card rounded-2xl p-6 shrink-0 flex flex-col h-full border-0 shadow-none bg-transparent group">
+            <GlowCard className="project-card rounded-2xl p-6 shrink-0 flex flex-col h-full border-0 shadow-none bg-transparent group">
               <ProjectCard project={project} />
-            </Card>
+            </GlowCard>
           </motion.div>
         ))}
       </div>

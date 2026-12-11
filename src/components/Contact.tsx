@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircleIcon, PhoneIcon, MapPinIcon, MailIcon, ChevronUpIcon } from '@/components/colorful-icons';
 import { toast } from 'sonner';
-import { Card } from '@/components/ui/card';
+import GlowCard from '@/components/ui/GlowCard';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -58,7 +58,7 @@ const Contact = () => {
 
   return (
     <section className="px-8 md:px-20 max-w-7xl mx-auto py-10" id="contact">
-      <Card className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] p-6 md:p-8 flex flex-col items-center text-center space-y-6 shadow-none">
+      <GlowCard className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] p-6 md:p-8 flex flex-col items-center text-center space-y-6 shadow-none">
         <motion.h2 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_ENTRANCE } }}
@@ -175,7 +175,7 @@ const Contact = () => {
             <ChevronUpIcon className="w-4 h-4" />
           </span>
         </a>
-      </Card>
+      </GlowCard>
     </section>
   );
 };

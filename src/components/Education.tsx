@@ -13,6 +13,7 @@ import {
   QuoteIcon,
 } from "@/components/colorful-icons";
 import { Card } from "@/components/ui/card";
+import GlowCard from "@/components/ui/GlowCard";
 import { Badge } from "@/components/ui/badge";
 
 const Education = () => {
@@ -31,7 +32,7 @@ const Education = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left: Academic Journey */}
-        <Card className="lg:col-span-7 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl md:rounded-[2rem] p-4 sm:p-6 md:p-10 space-y-8 shadow-none">
+        <GlowCard className="lg:col-span-7 bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl md:rounded-[2rem] p-4 sm:p-6 md:p-10 space-y-8 shadow-none">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
               <SchoolIcon className="w-6 h-6" />
@@ -76,12 +77,12 @@ const Education = () => {
             </div>
 
           </div>
-        </Card>
+        </GlowCard>
 
         {/* Right: Learning & Strengths */}
         <div className="lg:col-span-5 space-y-8">
           {/* What I'm Learning */}
-          <Card className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl md:rounded-[2rem] p-4 sm:p-6 md:p-8 shadow-none">
+          <GlowCard className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl md:rounded-[2rem] p-4 sm:p-6 md:p-8 shadow-none">
             <div className="flex items-center gap-4 mb-6">
               <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
                 <StarIcon className="w-5 h-5" />
@@ -108,13 +109,13 @@ const Education = () => {
                 <CheckCircle2Icon className="w-6 h-6 flex-shrink-0" /> Numerical Methods
               </li>
             </ul>
-          </Card>
+          </GlowCard>
 
         </div>
       </div>
 
       {/* Key Strengths (Full Width) */}
-      <Card className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl md:rounded-[2rem] p-4 sm:p-6 md:p-8 space-y-8 shadow-none">
+      <GlowCard className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl md:rounded-[2rem] p-4 sm:p-6 md:p-8 space-y-8 shadow-none">
         <div className="flex flex-col items-center justify-center text-center gap-3">
           <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
             <TargetIcon className="w-5 h-5" />
@@ -163,7 +164,7 @@ const Education = () => {
             </div>
           </Card>
         </div>
-      </Card>
+      </GlowCard>
 
       {/* Bottom Quote */}
       <Card className="bg-white/5 backdrop-blur-md rounded-2xl p-4 md:p-6 border border-white/10 shadow-none">

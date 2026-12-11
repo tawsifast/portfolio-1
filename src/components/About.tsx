@@ -7,7 +7,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CheckIcon, FileTextIcon } from '@/components/colorful-icons';
 import { prefersReducedMotion } from '@/lib/motion';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
+import GlowCard from '@/components/ui/GlowCard';
 import { Badge } from '@/components/ui/badge';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -51,7 +51,7 @@ const About = () => {
 
   return (
     <section ref={sectionRef} className="px-8 md:px-20 max-w-7xl mx-auto" id="about">
-      <Card className="glass-card rounded-[2rem] p-10 md:p-16 flex flex-col md:flex-row items-center gap-16 overflow-hidden border-0 shadow-none bg-transparent">
+      <GlowCard className="glass-card rounded-[2rem] p-10 md:p-16 flex flex-col md:flex-row items-center gap-16 overflow-hidden border-0 shadow-none bg-transparent">
         {/* Left: Image Visual */}
         <div ref={leftRef} className="flex-1 flex flex-col items-center">
           <div className="w-64 h-64 md:w-80 md:h-80 rounded-[2.5rem] overflow-hidden border-2 border-primary/10 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500 mb-8">
@@ -130,7 +130,7 @@ I enjoy solving problems, learning new technologies, and building applications t
             </a>
           </Button>
         </div>
-      </Card>
+      </GlowCard>
     </section>
   );
 };

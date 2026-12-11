@@ -6,6 +6,7 @@ import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Card } from '@/components/ui/card';
+import GlowCard from '@/components/ui/GlowCard';
 import { Progress } from '@/components/ui/progress';
 import { EASE_ENTRANCE, prefersReducedMotion } from '@/lib/motion';
 
@@ -87,7 +88,7 @@ const Skills = () => {
 
   return (
     <section ref={sectionRef} className="px-8 md:px-20 max-w-7xl mx-auto" id="skills">
-      <Card className="glass-card rounded-[2rem] p-10 md:p-16 flex flex-col items-center gap-12 relative overflow-hidden border-0 shadow-none bg-transparent">
+      <GlowCard className="glass-card rounded-[2rem] p-10 md:p-16 flex flex-col items-center gap-12 relative overflow-hidden border-0 shadow-none bg-transparent">
         {/* Sapphire Background Glow */}
         <div className="orbital-glow"></div>
         
@@ -125,7 +126,7 @@ const Skills = () => {
             </motion.div>
           ))}
         </div>
-      </Card>
+      </GlowCard>
     </section>
   );
 };
