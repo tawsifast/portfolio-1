@@ -68,50 +68,71 @@ const SkillBar = ({ level }: { level: string }) => {
 const Skills = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
+  const gridVariants: Variants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.05,
+      },
+    },
+  };
+
   const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: (i: number) => ({
+    hidden: { opacity: 0, y: 24, scale: 0.94 },
+    visible: {
       opacity: 1,
       y: 0,
+      scale: 1,
       transition: {
-        delay: i * 0.1,
-        duration: 0.6,
+        duration: 0.45,
         ease: EASE_ENTRANCE,
       },
-    }),
+    },
     hover: {
-      scale: 1.05,
-      borderColor: "rgba(142, 213, 255, 0.4)",
-      transition: { duration: 0.3 }
-    }
+      y: -6,
+      scale: 1.04,
+      transition: { duration: 0.25, ease: "easeOut" },
+    },
   };
 
   return (
     <section ref={sectionRef} className="px-8 md:px-20 max-w-7xl mx-auto" id="skills">
       <GlowCard className="glass-card rounded-[2rem] p-10 md:p-16 flex flex-col items-center gap-12 relative overflow-hidden border-0 shadow-none bg-transparent">
         {/* Sapphire Background Glow */}
-        <div className="orbital-glow"></div>
-        
-        <div className="text-center space-y-4 z-10">
+        <motion.div
+          className="orbital-glow"
+          animate={{ opacity: [0.6, 1, 0.6], scale: [0.98, 1.04, 0.98] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+        />
+
+        <motion.div
+          className="text-center space-y-4 z-10"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: EASE_ENTRANCE }}
+        >
           <h2 className="text-4xl md:text-5xl font-bold text-on-surface">My <span className="gradient-text">Skills</span></h2>
           <p className="text-outline text-base md:text-lg max-w-2xl mx-auto">
             A collection of tools and technologies I use to bring digital ideas to life.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="w-full grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 z-10">
-          {skills.map((skill, i) => (
+        <motion.div
+          className="w-full grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6 z-10"
+          variants={gridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+        >
+          {skills.map((skill) => (
             <motion.div
-              key={i}
-              custom={i}
+              key={skill.name}
               variants={cardVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: "-50px" }}
               whileHover="hover"
             >
-              <Card className="skill-card glass-card p-6 rounded-2xl flex flex-col items-center text-center space-y-4 hover:border-primary/40 transition-all duration-300 group border-0 shadow-none bg-transparent">
-                <div className="w-13 h-13 flex items-center justify-center rounded-xl bg-white/5 p-3 group-hover:scale-110 transition-transform">
+              <Card className="skill-card glass-card p-6 rounded-2xl flex flex-col items-center text-center space-y-4 hover:border-primary/50 hover:shadow-[0_0_24px_rgba(56,189,248,0.18)] transition-all duration-300 group border-0 shadow-none bg-transparent">
+                <div className="w-13 h-13 flex items-center justify-center rounded-xl bg-white/5 p-3 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-300">
                   <Image
                     src={skill.icon}
                     alt={skill.name}
@@ -125,7 +146,7 @@ const Skills = () => {
               </Card>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </GlowCard>
     </section>
   );
