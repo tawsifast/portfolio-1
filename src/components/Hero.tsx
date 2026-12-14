@@ -52,14 +52,6 @@ const Hero = () => {
           initial="hidden"
           animate="visible"
         >
-          <motion.div
-            variants={itemVariants}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-medium"
-          >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
-            Open to Full-Time, Internship &amp; Freelance Roles
-          </motion.div>
-
           <motion.div variants={itemVariants} className="space-y-2">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface leading-[1.1]">
               Hi, I&apos;m Tawsiful Islam
