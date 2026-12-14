@@ -1,135 +1,163 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
-import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CheckIcon, FileTextIcon } from '@/components/colorful-icons';
-import { prefersReducedMotion } from '@/lib/motion';
+import React from 'react';
+import { motion } from 'framer-motion';
+import {
+  CheckIcon,
+  Code2Icon,
+  FileTextIcon,
+  MapPinIcon,
+  SchoolIcon,
+} from '@/components/colorful-icons';
+import { EASE_ENTRANCE } from '@/lib/motion';
 import { Button } from '@/components/ui/button';
 import GlowCard from '@/components/ui/GlowCard';
-import { Badge } from '@/components/ui/badge';
 
-gsap.registerPlugin(ScrollTrigger);
+const highlights = [
+  'End-to-end full-stack architecture with Next.js, TypeScript, and Express.js',
+  'Relational & document database modeling with PostgreSQL, Prisma, and MongoDB',
+  'Secure role-based authentication, Better Auth, JWT, and Stripe checkout flows',
+  'Responsive, accessible interfaces built for speed and maintainability',
+];
+
+const snapshotItems = [
+  {
+    label: 'Base',
+    value: 'Chattogram, Bangladesh',
+    icon: MapPinIcon,
+  },
+  {
+    label: 'Primary Focus',
+    value: 'Full-Stack Web Apps (MERN & PostgreSQL)',
+    icon: Code2Icon,
+  },
+  {
+    label: 'Education',
+    value: 'B.Sc (Hons) Mathematics — 2nd Year',
+    icon: SchoolIcon,
+  },
+];
 
 const About = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const leftRef = useRef<HTMLDivElement>(null);
-  const rightRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(leftRef.current, {
-        x: -100,
-        opacity: 0,
-        duration: 1.2,
-        ease: "expo.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          toggleActions: "play none none none",
-        }
-      });
-
-      gsap.from(rightRef.current, {
-        x: 100,
-        opacity: 0,
-        duration: 1.2,
-        ease: "expo.out",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 75%",
-          toggleActions: "play none none none",
-        }
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={sectionRef} className="px-8 md:px-20 max-w-7xl mx-auto" id="about">
-      <GlowCard className="glass-card rounded-[2rem] p-10 md:p-16 flex flex-col md:flex-row items-center gap-16 overflow-hidden border-0 shadow-none bg-transparent">
-        {/* Left: Image Visual */}
-        <div ref={leftRef} className="flex-1 flex flex-col items-center">
-          <div className="w-64 h-64 md:w-80 md:h-80 rounded-[2.5rem] overflow-hidden border-2 border-primary/10 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500 mb-8">
-            <Image
-              alt="Developer Bio Image"
-              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
-              src="/ghibliImage.png"
-              width={320}
-              height={320}
-            />
+    <section
+      className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto scroll-mt-28"
+      id="about"
+    >
+      <GlowCard className="glass-card rounded-[2rem] p-8 sm:p-10 md:p-14 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12 overflow-hidden border border-white/10 shadow-none bg-transparent">
+        {/* Left: Cohesive Engineering Snapshot Panel */}
+        <motion.div
+          className="lg:col-span-5 z-10"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, ease: EASE_ENTRANCE }}
+        >
+          <div className="rounded-2xl bg-surface-container-low/80 border border-white/10 p-6 sm:p-7 space-y-6">
+            <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div>
+                <p className="text-xs font-medium text-outline">Developer Profile</p>
+                <p className="text-lg font-bold text-on-surface">Tawsiful Islam</p>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 text-xs font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                Available
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              {snapshotItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.label} className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <p className="text-xs text-outline">{item.label}</p>
+                      <p className="text-sm font-medium text-on-surface">{item.value}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/10">
+              <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3 text-center">
+                <p className="text-xl font-bold text-primary">3</p>
+                <p className="text-[11px] text-outline mt-0.5">Full-Stack Apps</p>
+              </div>
+              <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3 text-center">
+                <p className="text-xl font-bold text-primary">14+</p>
+                <p className="text-[11px] text-outline mt-0.5">Core Tools</p>
+              </div>
+              <div className="rounded-xl bg-white/[0.03] border border-white/10 p-3 text-center">
+                <p className="text-xl font-bold text-primary">2</p>
+                <p className="text-[11px] text-outline mt-0.5">DB Engines</p>
+              </div>
+            </div>
           </div>
-          {/* Tech Icon Tray */}
-          <div className="glass-tray rounded-2xl px-6 py-3 flex items-center gap-6">
-            <Badge className="text-primary font-bold text-sm bg-primary/10 px-2 py-1 rounded hover:bg-primary/10">JS</Badge>
-            <Badge className="text-primary font-bold text-sm bg-primary/10 px-2 py-1 rounded hover:bg-primary/10">HTML5</Badge>
-            <Image
-              alt="React"
-              className="w-6 h-6 opacity-80"
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
-              width={24}
-              height={24}
-            />
-            <Badge className="text-primary font-bold text-sm bg-primary/10 px-2 py-1 rounded hover:bg-primary/10">CSS3</Badge>
-          </div>
-        </div>
-        {/* Right: Text Content */}
-        <div ref={rightRef} className="flex-1 space-y-6">
+        </motion.div>
+
+        {/* Right: Sharp Recruiter/Client-Friendly Bio */}
+        <motion.div
+          className="lg:col-span-7 z-10 space-y-6"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: EASE_ENTRANCE }}
+        >
           <div className="space-y-2">
-            <span className="text-primary uppercase tracking-[0.2em] text-xs font-bold">My Bio</span>
-            <h2 className="text-3xl md:text-4xl font-bold text-on-surface">About <span className="gradient-text">me.</span></h2>
+            <h2 className="text-3xl sm:text-4xl font-bold text-on-surface">
+              About <span className="gradient-text">Me</span>
+            </h2>
+            <p className="text-sm font-medium text-primary">
+              Building practical full-stack products from schema to screen
+            </p>
           </div>
-          <div className="space-y-4 text-outline-variant leading-relaxed text-white/50 md:text-lg">
 
-           <p>
-  I&apos;m a MERN Stack Developer with experience building modern web applications using React, Next.js, TypeScript, Node.js, Express.js, and MongoDB.
-
-Through real-world projects, I&apos;ve developed skills in responsive UI development, REST API integration, authentication, and scalable application architecture.
-
-I enjoy solving problems, learning new technologies, and building applications that prioritize performance, usability, and clean code.
-</p>
-
-<ul>
-  <li className="flex items-center gap-2">
-    <CheckIcon className="w-4 h-4" />
-    MERN Stack Developer
-  </li>
-
-  <li className="flex items-center gap-2">
-    <CheckIcon className="w-4 h-4" />
-    Responsive & User-Centered Development
-  </li>
-
-  <li className="flex items-center gap-2">
-    <CheckIcon className="w-4 h-4" />
-    REST API & Authentication Integration
-  </li>
-
-  <li className="flex items-center gap-2">
-    <CheckIcon className="w-4 h-4" />
-    Clean, Scalable & Maintainable Code
-  </li>
-</ul>
-
+          <div className="space-y-4 text-on-surface-variant leading-relaxed text-base max-w-2xl">
+            <p>
+              I&apos;m a full-stack web developer specializing in Next.js, React, TypeScript,
+              Node.js, and Express.js. I design and ship complete web applications across both
+              MongoDB and PostgreSQL (with Prisma ORM) — including multi-vendor marketplaces,
+              event ticketing systems, and property booking platforms.
+            </p>
+            <p>
+              Alongside my B.Sc (Honours) in Mathematics, I focus on turning complex business
+              workflows like role-based access control, transactional bookings, Stripe payments,
+              and analytics dashboards into clean, reliable software.
+            </p>
           </div>
-          <Button
-            asChild
-            className="electric-blue-btn px-8 py-3 rounded-xl inline-flex items-center space-x-2 font-semibold mt-4 active:scale-[0.98] h-auto"
-          >
-            <a
-              href="https://drive.google.com/file/d/17I1BjNsV_zv22glnUboTMWqOCZ3Tnwtl/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
+
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            {highlights.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2.5 text-sm text-on-surface-variant"
+              >
+                <CheckIcon className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="pt-2">
+            <Button
+              asChild
+              className="electric-blue-btn px-7 h-11 rounded-xl inline-flex items-center gap-2 font-semibold active:scale-[0.98]"
             >
-              <span>View Resume</span>
-              <FileTextIcon className="w-5 h-5" />
-            </a>
-          </Button>
-        </div>
+              <a
+                href="https://drive.google.com/file/d/17I1BjNsV_zv22glnUboTMWqOCZ3Tnwtl/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Resume
+                <FileTextIcon className="w-4 h-4" />
+              </a>
+            </Button>
+          </div>
+        </motion.div>
       </GlowCard>
     </section>
   );

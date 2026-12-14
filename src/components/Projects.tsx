@@ -1,88 +1,53 @@
-"use client";
+'use client';
 
-import React, { useEffect, useRef } from "react";
-import { motion, Variants } from "framer-motion";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { projects } from "../data/projects";
-import ProjectCard from "./ProjectCard";
-import GlowCard from "./ui/GlowCard";
-import { EASE_ENTRANCE, prefersReducedMotion } from "@/lib/motion";
+import React from 'react';
+import { motion, Variants } from 'framer-motion';
+import { projects } from '../data/projects';
+import ProjectCard from './ProjectCard';
+import GlowCard from './ui/GlowCard';
+import { EASE_ENTRANCE } from '@/lib/motion';
 
-gsap.registerPlugin(ScrollTrigger);
+const cardVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay: i * 0.1,
+      duration: 0.5,
+      ease: EASE_ENTRANCE,
+    },
+  }),
+};
 
 const Projects = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (prefersReducedMotion()) return;
-
-    const ctx = gsap.context(() => {
-      // Orbital glow parallax
-      gsap.to(".orbital-glow", {
-        y: 100,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        delay: i * 0.15,
-        duration: 0.6,
-        ease: EASE_ENTRANCE,
-      },
-    }),
-    hover: {
-      y: -10,
-      scale: 1.02,
-      transition: {
-        duration: 0.3,
-        ease: "easeOut",
-      },
-    },
-  };
-
-  const filteredProjects = projects;
-
   return (
     <section
-      ref={sectionRef}
-      className="px-8 md:px-20 max-w-7xl mx-auto space-y-12"
+      className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto scroll-mt-28 space-y-10"
       id="projects"
     >
-      <div className="text-center space-y-4 relative py-12">
-        <div className="orbital-glow"></div>
-        <h2 className="text-4xl md:text-5xl font-bold text-on-surface">
-          My <span className="gradient-text">Projects</span>
+      <div className="text-center space-y-3 relative">
+        <div className="orbital-glow" aria-hidden="true" />
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-on-surface relative">
+          Featured <span className="gradient-text">Projects</span>
         </h2>
+        <p className="text-on-surface-variant text-base md:text-lg max-w-2xl mx-auto relative">
+          Full-stack case studies featuring authentication, payments, real-time workflows, and role-based dashboards.
+        </p>
       </div>
-      <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {filteredProjects.map((project, i) => (
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {projects.map((project, i) => (
           <motion.div
             key={project.id}
             custom={i}
             variants={cardVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            whileHover="hover"
+            viewport={{ once: true, margin: '-40px' }}
             className="h-full"
           >
-            <GlowCard className="project-card rounded-2xl p-6 shrink-0 flex flex-col h-full border-0 shadow-none bg-transparent group">
+            <GlowCard className="project-card rounded-2xl p-5 flex flex-col h-full border border-white/10 shadow-none bg-transparent group">
               <ProjectCard project={project} />
             </GlowCard>
           </motion.div>

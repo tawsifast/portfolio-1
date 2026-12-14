@@ -16,7 +16,7 @@
   --color-on-tertiary: #233143;
   --color-tertiary-container: #a3b2c7;
   --color-surface-container-low: #171c20;
-  --color-outline: #87929a;
+  --color-outline: #9aa7b2;
   --color-primary-fixed: #c4e7ff;
   --color-on-tertiary-fixed: #0d1c2d;
   --color-secondary-fixed: #dae2fd;
@@ -30,7 +30,7 @@
   --color-primary-container: #38bdf8;
   --color-secondary: #bec6e0;
   --color-surface-container-highest: #303539;
-  --color-on-surface-variant: #bdc8d1;
+  --color-on-surface-variant: #cbd5de;
   --color-on-primary: #00354a;
   --color-on-surface: #dee3e8;
   --color-on-secondary-container: #adb4ce;
@@ -56,11 +56,19 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 6rem;
+  }
+
   body {
     background: radial-gradient(circle at top left, #0f1418, #001e2c, #0a0f12);
     @apply text-on-surface font-space antialiased;
-    scroll-behavior: smooth;
     min-height: 100vh;
+  }
+
+  :is(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
   }
 }
 
@@ -136,8 +144,14 @@
   }
 
   .tag-pill {
-    background: linear-gradient(90deg, rgba(168, 85, 247, 0.4), rgba(236, 72, 153, 0.4));
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(142, 213, 255, 0.3);
+    color: #c4e7ff;
+  }
+
+  .tag-pill:hover {
+    background: rgba(56, 189, 248, 0.24);
+    border-color: rgba(142, 213, 255, 0.55);
   }
 
   .firefly {

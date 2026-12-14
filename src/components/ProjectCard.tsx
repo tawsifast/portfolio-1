@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon } from "@/components/colorful-icons";
+import { ArrowRightIcon, ExternalLinkIcon } from "@/components/colorful-icons";
 import { Project } from "../types/project";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
@@ -10,8 +10,11 @@ interface ProjectCardProps {
 }
 
 const ProjectCard = ({ project }: ProjectCardProps) => {
+  const visibleTech = project.technologies.slice(0, 4);
+  const remainingTechCount = project.technologies.length - visibleTech.length;
+
   return (
-    <>
+    <div className="flex flex-col h-full">
       <div className="rounded-xl overflow-hidden aspect-video bg-surface-container-high border border-white/10 relative">
         <Image
           alt={project.title}
@@ -22,30 +25,76 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
         />
       </div>
 
-      <div className="space-y-3 flex-1 flex flex-col pt-6">
-        <div className="flex items-center justify-between gap-2">
-          <h3 className="text-xl font-bold text-on-surface">{project.title}</h3>
-          <Badge variant="outline" className="shrink-0 text-outline capitalize">
-            {project.category === "mobile" ? "Mobile App" : "Web App"}
+      <div className="space-y-3.5 flex-1 flex flex-col pt-5">
+        <div className="flex items-start justify-between gap-2">
+          <div className="space-y-1">
+            <h3 className="text-lg font-bold text-on-surface leading-snug">
+              {project.title}
+            </h3>
+            {project.scope && (
+              <p className="text-xs text-primary font-medium">{project.scope}</p>
+            )}
+          </div>
+          <Badge
+            variant="outline"
+            className="shrink-0 border-white/15 bg-white/[0.04] text-on-surface-variant font-normal"
+          >
+            {project.category === "mobile" ? "Mobile" : "Web App"}
           </Badge>
         </div>
-        <p className="text-base text-outline leading-snug line-clamp-3">
+
+        <p className="text-sm text-on-surface-variant leading-relaxed line-clamp-3">
           {project.shortDescription}
         </p>
 
-        <div className="flex items-center gap-4 mt-auto pt-4">
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {visibleTech.map((tech) => (
+            <Badge
+              key={tech}
+              variant="outline"
+              className="px-2.5 py-0.5 text-[11px] bg-white/[0.03] border-white/10 text-outline font-normal"
+            >
+              {tech}
+            </Badge>
+          ))}
+          {remainingTechCount > 0 && (
+            <Badge
+              variant="outline"
+              className="px-2.5 py-0.5 text-[11px] bg-primary/10 border-primary/25 text-primary font-normal"
+            >
+              +{remainingTechCount}
+            </Badge>
+          )}
+        </div>
+
+        <div className="flex items-center gap-3 mt-auto pt-4 border-t border-white/10">
           <Button
             asChild
-            className="tag-pill px-6 py-2 rounded-full text-white text-sm font-medium hover:brightness-110 hover:shadow-[0_0_15px_rgba(255,255,255,0.4)] transition-all duration-300 flex items-center gap-2 h-auto"
+            className="tag-pill flex-1 h-10 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2"
           >
-            <Link href={`/projects/${project.slug}`} className="flex items-center gap-2">
+            <Link href={`/projects/${project.slug}`}>
               View Details
-              <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+              <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </Link>
+          </Button>
+          <Button
+            asChild
+            variant="outline"
+            size="icon"
+            className="h-10 w-10 rounded-xl border-white/15 bg-white/[0.04] text-on-surface-variant hover:text-primary hover:border-primary/40 hover:bg-primary/10 shrink-0"
+          >
+            <a
+              href={project.liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open live demo for ${project.title}`}
+            >
+              <ExternalLinkIcon className="w-4 h-4" />
+            </a>
           </Button>
         </div>
       </div>
-    </>
+    </div>
   );
 };
 
