@@ -1,120 +1,129 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { motion, Variants } from 'framer-motion';
 import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import GlowCard from '@/components/ui/GlowCard';
-import { Progress } from '@/components/ui/progress';
-import { EASE_ENTRANCE, prefersReducedMotion } from '@/lib/motion';
-
-gsap.registerPlugin(ScrollTrigger);
+import { EASE_ENTRANCE } from '@/lib/motion';
 
 interface SkillItem {
   name: string;
   icon: string;
-  level: number;
+  invert?: boolean;
 }
 
 interface SkillCategory {
+  id: string;
   title: string;
-  description: string;
   skills: SkillItem[];
 }
 
 const skillCategories: SkillCategory[] = [
   {
+    id: 'frontend',
     title: 'Frontend',
-    description: 'Accessible, responsive interfaces and component architecture.',
     skills: [
-      { name: 'HTML5', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg', level: 98 },
-      { name: 'CSS3', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg', level: 95 },
-      { name: 'Tailwind CSS', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg', level: 95 },
-      { name: 'JavaScript (ES6+)', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg', level: 92 },
-      { name: 'TypeScript', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg', level: 85 },
-      { name: 'React', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg', level: 90 },
-      { name: 'Next.js', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg', level: 90 },
+      {
+        name: 'HTML5',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg',
+      },
+      {
+        name: 'CSS3',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg',
+      },
+      {
+        name: 'Tailwind CSS',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg',
+      },
+      {
+        name: 'JavaScript (ES6+)',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg',
+      },
+      {
+        name: 'TypeScript',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg',
+      },
+      {
+        name: 'React',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg',
+      },
+      {
+        name: 'Next.js',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg',
+        invert: true,
+      },
     ],
   },
   {
-    title: 'Backend & APIs',
-    description: 'RESTful services, middleware, and business logic.',
+    id: 'backend',
+    title: 'Backend',
     skills: [
-      { name: 'Node.js', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg', level: 85 },
-      { name: 'Express.js', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg', level: 85 },
+      {
+        name: 'Node.js',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg',
+      },
+      {
+        name: 'Express.js',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg',
+        invert: true,
+      },
     ],
   },
   {
-    title: 'Databases & Auth',
-    description: 'Relational and document modeling, ORM workflows, and sessions.',
+    id: 'database-orm',
+    title: 'Database & ORM',
     skills: [
-      { name: 'MongoDB', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg', level: 80 },
-      { name: 'PostgreSQL', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg', level: 80 },
-      { name: 'Prisma', icon: '/prisma.svg', level: 80 },
+      {
+        name: 'MongoDB',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg',
+      },
+      {
+        name: 'PostgreSQL',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original.svg',
+      },
+      {
+        name: 'Prisma',
+        icon: '/prisma.svg',
+      },
     ],
   },
   {
-    title: 'Tooling & Design',
-    description: 'Version control, UI prototyping, and collaboration.',
+    id: 'authentication',
+    title: 'Authentication',
     skills: [
-      { name: 'Git', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg', level: 88 },
-      { name: 'Figma', icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/figma/figma-original.svg', level: 80 },
+      {
+        name: 'Better Auth',
+        icon: '/better-auth.svg',
+      },
+      {
+        name: 'JWT',
+        icon: '/jwt.svg',
+      },
+    ],
+  },
+  {
+    id: 'tools-design',
+    title: 'Tools & Design',
+    skills: [
+      {
+        name: 'Git',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg',
+      },
+      {
+        name: 'Figma',
+        icon: 'https://raw.githubusercontent.com/devicons/devicon/master/icons/figma/figma-original.svg',
+      },
     ],
   },
 ];
 
-const SkillBar = ({ level }: { level: number }) => {
-  const barRef = useRef<HTMLDivElement>(null);
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (prefersReducedMotion()) {
-      const id = requestAnimationFrame(() => setValue(level));
-      return () => cancelAnimationFrame(id);
-    }
-
-    const proxy = { v: 0 };
-    const tween = gsap.to(proxy, {
-      v: level,
-      duration: 1.1,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: barRef.current,
-        start: 'top 95%',
-      },
-      onUpdate: () => setValue(proxy.v),
-    });
-
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
-  }, [level]);
-
-  return (
-    <div ref={barRef} className="w-full space-y-1.5">
-      <div className="flex justify-between text-[11px] text-outline">
-        <span>Proficiency</span>
-        <span className="text-on-surface-variant font-medium">{level}%</span>
-      </div>
-      <Progress
-        value={value}
-        aria-label={`Skill proficiency ${level}%`}
-        className="bg-surface-container-highest h-1.5 rounded-full"
-      />
-    </div>
-  );
-};
-
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 18, scale: 0.96 },
+const tileVariants: Variants = {
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
     transition: {
-      duration: 0.4,
+      duration: 0.35,
       ease: EASE_ENTRANCE,
     },
   },
@@ -125,69 +134,78 @@ const Skills = () => {
     <section
       className="px-6 md:px-12 lg:px-20 max-w-7xl mx-auto scroll-mt-28"
       id="skills"
+      aria-labelledby="skills-heading"
     >
       <GlowCard className="glass-card rounded-[2rem] p-8 sm:p-10 md:p-14 flex flex-col gap-10 relative overflow-hidden border border-white/10 shadow-none bg-transparent">
         <div className="orbital-glow" aria-hidden="true" />
 
-        <motion.div
+        <motion.header
           className="text-center space-y-3 z-10"
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.5, ease: EASE_ENTRANCE }}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-on-surface">
+          <h2
+            id="skills-heading"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-on-surface tracking-tight"
+          >
             Technical <span className="gradient-text">Skills</span>
           </h2>
-          <p className="text-on-surface-variant text-base md:text-lg max-w-2xl mx-auto">
-            Organized by layer — from UI engineering and APIs to database modeling and tooling.
+          <p className="text-on-surface-variant text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+            The core stack I use to design, build, and ship full-stack web applications.
           </p>
-        </motion.div>
+        </motion.header>
 
-        <div className="space-y-8 z-10">
+        <div className="space-y-9 z-10">
           {skillCategories.map((category) => (
-            <div key={category.title} className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 border-b border-white/10 pb-2.5">
-                <h3 className="text-lg font-semibold text-on-surface">{category.title}</h3>
-                <p className="text-xs sm:text-sm text-outline">{category.description}</p>
+            <div
+              key={category.id}
+              aria-labelledby={`skills-cat-${category.id}`}
+              className="space-y-4"
+            >
+              <div className="flex items-center gap-4">
+                <h3
+                  id={`skills-cat-${category.id}`}
+                  className="text-base font-semibold text-on-surface tracking-tight whitespace-nowrap"
+                >
+                  {category.title}
+                </h3>
+                <div className="h-px flex-1 bg-white/10" aria-hidden="true" />
               </div>
 
-              <motion.div
-                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"
+              <motion.ul
+                className="grid grid-cols-2 lg:grid-cols-4 gap-4"
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ staggerChildren: 0.04 }}
               >
                 {category.skills.map((skill) => (
-                  <motion.div
-                    key={skill.name}
-                    variants={cardVariants}
-                    className="rounded-xl bg-white/[0.04] border border-white/10 p-4 flex flex-col items-center text-center gap-3 hover:border-primary/45 hover:bg-white/[0.06] hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(56,189,248,0.12)] transition-all duration-200 group"
-                  >
-                    <div className="w-11 h-11 flex items-center justify-center rounded-xl bg-white/[0.06] p-2.5 group-hover:scale-110 transition-transform duration-200">
-                      <Image
-                        src={skill.icon}
-                        alt={skill.name}
-                        width={28}
-                        height={28}
-                        className="w-full h-full object-contain"
-                      />
+                  <motion.li key={skill.name} variants={tileVariants}>
+                    <div className="h-full min-h-[116px] rounded-2xl bg-white/[0.03] border border-white/10 p-5 flex flex-col items-center justify-center gap-3.5 text-center transition-all duration-200 hover:-translate-y-1 hover:bg-white/[0.06] hover:border-primary/45 hover:shadow-[0_8px_24px_rgba(56,189,248,0.14)] group">
+                      <div className="w-12 h-12 rounded-xl bg-white/[0.05] border border-white/[0.06] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                        <Image
+                          src={skill.icon}
+                          alt=""
+                          aria-hidden="true"
+                          width={28}
+                          height={28}
+                          className={`w-7 h-7 object-contain ${
+                            skill.invert ? 'invert brightness-110' : ''
+                          }`}
+                        />
+                      </div>
+                      <span className="text-sm font-medium text-on-surface leading-tight">
+                        {skill.name}
+                      </span>
                     </div>
-                    <p className="text-on-surface font-medium text-sm leading-tight">
-                      {skill.name}
-                    </p>
-                    <SkillBar level={skill.level} />
-                  </motion.div>
+                  </motion.li>
                 ))}
-              </motion.div>
+              </motion.ul>
             </div>
           ))}
         </div>
-
-        <p className="text-xs text-outline text-center z-10">
-          Also experienced with Better Auth, JWT, Stripe, Cloudinary, shadcn/ui, Framer Motion, and Vercel deployments.
-        </p>
       </GlowCard>
     </section>
   );
