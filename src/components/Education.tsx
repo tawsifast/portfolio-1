@@ -3,12 +3,14 @@
 import React from 'react';
 import {
   CheckCircle2Icon,
+  ExternalLinkIcon,
   MapPinIcon,
   SchoolIcon,
   StarIcon,
 } from '@/components/colorful-icons';
 import GlowCard from '@/components/ui/GlowCard';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 
 const coursework = [
   'Calculus & Real Analysis',
@@ -16,6 +18,15 @@ const coursework = [
   'Differential Equations',
   'Numerical Methods',
 ];
+
+const programmingHeroCourse = {
+  title: 'AI-Powered Web Development',
+  provider: 'Programming Hero',
+  description:
+    'Intensive full-stack program covering modern React, Next.js, TypeScript, Node.js, Express.js, MongoDB, authentication, deployment workflows, and AI-assisted engineering.',
+  badges: ['Batch 13', 'Level 1', 'EJP & SCIC'],
+  certificateUrl: 'https://drive.google.com/file/d/1cZUgauY1TGq4HttCFKaYJ7KdyGE-ZrpD/view?usp=sharing',
+};
 
 const Education = () => {
   return (
@@ -89,31 +100,47 @@ const Education = () => {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-on-surface">
-                  AI-Powered Web Development
+                  {programmingHeroCourse.title}
                 </h3>
                 <p className="text-sm text-on-surface-variant mt-0.5">
-                  Programming Hero
+                  {programmingHeroCourse.provider}
                 </p>
               </div>
             </div>
 
             <p className="text-on-surface-variant text-sm sm:text-base leading-relaxed">
-              Intensive full-stack program covering modern React, Next.js, TypeScript, Node.js,
-              Express.js, MongoDB, authentication, deployment workflows, and AI-assisted
-              engineering.
+              {programmingHeroCourse.description}
             </p>
           </div>
 
-          <div className="pt-4 border-t border-white/10 flex flex-wrap gap-2">
-            <Badge variant="outline" className="border-white/15 bg-white/[0.04] text-on-surface-variant font-normal">
-              Batch 13
-            </Badge>
-            <Badge variant="outline" className="border-white/15 bg-white/[0.04] text-on-surface-variant font-normal">
-              Level 1
-            </Badge>
-            <Badge variant="outline" className="border-white/15 bg-white/[0.04] text-on-surface-variant font-normal">
-              EJP &amp; SCIC
-            </Badge>
+          <div className="pt-4 border-t border-white/10 space-y-4">
+            <div className="flex flex-wrap gap-2">
+              {programmingHeroCourse.badges.map((badge) => (
+                <Badge
+                  key={badge}
+                  variant="outline"
+                  className="border-white/15 bg-white/[0.04] text-on-surface-variant font-normal"
+                >
+                  {badge}
+                </Badge>
+              ))}
+            </div>
+
+            <Button
+              asChild
+              variant="outline"
+              className="h-10 px-5 rounded-xl border-primary/30 bg-primary/10 text-primary hover:bg-primary/20 hover:border-primary/50 hover:text-white transition-colors duration-200 font-medium text-sm inline-flex items-center gap-2 w-full sm:w-auto justify-center"
+            >
+              <a
+                href={programmingHeroCourse.certificateUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View AI-Powered Web Development certificate (opens in a new tab)"
+              >
+                <span>View Certificate</span>
+                <ExternalLinkIcon className="w-4 h-4 shrink-0" />
+              </a>
+            </Button>
           </div>
         </GlowCard>
       </div>
