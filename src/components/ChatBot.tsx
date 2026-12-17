@@ -4,7 +4,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useChat } from '@ai-sdk/react';
 import type { UIMessage } from 'ai';
 import { motion, AnimatePresence, Variants } from 'framer-motion';
-import { SendIcon, SparklesIcon, UserIcon, XIcon, ChatIcon } from '@/components/colorful-icons';
+import { MessageSquare, X } from 'lucide-react';
+import { SendIcon, SparklesIcon, UserIcon, XIcon } from '@/components/colorful-icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -158,28 +159,34 @@ export default function ChatBot() {
       <motion.button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label={isOpen ? 'Close chat' : 'Open chat'}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        initial={{ opacity: 0, y: 20 }}
+        aria-label={isOpen ? 'Close AI assistant chat' : 'Open AI assistant chat'}
+        aria-expanded={isOpen}
+        whileHover={{ y: -2, scale: 1.04 }}
+        whileTap={{ scale: 0.96 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1 }}
-        className="group fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-sky-500 to-cyan-500 text-white shadow-lg shadow-sky-500/40 focus:outline-none flex items-center justify-center hover:from-sky-400 hover:to-cyan-400"
+        transition={{ delay: 0.4, duration: 0.35 }}
+        className="group fixed bottom-6 right-6 md:bottom-8 md:right-8 z-50 w-14 h-14 rounded-2xl bg-[#111820]/90 backdrop-blur-xl border border-primary/35 text-primary shadow-[0_10px_30px_rgba(0,0,0,0.5),0_0_20px_rgba(56,189,248,0.18)] hover:bg-[#16202a] hover:border-primary/65 hover:shadow-[0_12px_32px_rgba(56,189,248,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f1418] transition-colors duration-200 flex items-center justify-center cursor-pointer"
       >
-        {/* Pulse Ring */}
-        <span className="absolute inset-0 rounded-full bg-sky-400/30" />
+        {/* Online indicator dot */}
+        {!isOpen && (
+          <span
+            aria-hidden="true"
+            className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-[#0f1418]"
+          />
+        )}
 
         {/* Tooltip */}
         {!isOpen && (
-          <span className="absolute -top-11 right-0 whitespace-nowrap px-3 py-1.5 rounded-lg bg-white/10 backdrop-blur-md border border-white/10 text-xs text-white/90 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20">
-            Chat with AI
+          <span className="absolute -top-11 right-0 whitespace-nowrap px-3 py-1.5 rounded-xl bg-[#111820]/95 backdrop-blur-md border border-white/10 text-xs font-medium text-on-surface opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20 shadow-lg">
+            Ask AI
           </span>
         )}
 
         {isOpen ? (
-          <XIcon className="w-6 h-6 relative z-10" />
+          <X className="w-5 h-5 text-on-surface transition-transform duration-200" aria-hidden="true" />
         ) : (
-          <ChatIcon className="w-6 h-6 relative z-10" />
+          <MessageSquare className="w-5 h-5 text-primary transition-transform duration-200 group-hover:scale-110" aria-hidden="true" />
         )}
       </motion.button>
 
