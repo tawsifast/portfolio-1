@@ -93,7 +93,7 @@ export const projects: Project[] = [
   {
     id: "3",
     slug: "nexus-home",
-    title: "Nexus Home",
+    title: "Nexus Home - A Property Rental Platform",
     category: "web",
     role: "Full-Stack Developer",
     scope: "Property Rental & Booking Marketplace",
