@@ -73,10 +73,10 @@ PROJECTS:
 EDUCATION:
 - Institution: Govt. City College, Chattogram
 - Degree: B.Sc (Honours) in Mathematics
-- Year: 2nd Year (currently enrolled)
+- Year: 3rd Year (currently enrolled)
 
 CERTIFICATIONS:
-- AI-Powered Web Development — Programming Hero (Batch 13, Level 1, EJP, SCIC)
+- AI-Powered Web Development — Programming Hero (Batch 13, Level 1)
 
 AVAILABILITY:
 - Open to: Full-Time, Internship, Freelance, Remote work, Open Source collaboration

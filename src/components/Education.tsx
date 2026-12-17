@@ -24,7 +24,7 @@ const programmingHeroCourse = {
   provider: 'Programming Hero',
   description:
     'Intensive full-stack program covering modern React, Next.js, TypeScript, Node.js, Express.js, MongoDB, authentication, deployment workflows, and AI-assisted engineering.',
-  badges: ['Batch 13', 'Level 1', 'EJP & SCIC'],
+  badges: ['Batch 13', 'Level 1'],
   certificateUrl: 'https://drive.google.com/file/d/1cZUgauY1TGq4HttCFKaYJ7KdyGE-ZrpD/view?usp=sharing',
 };
 
@@ -65,7 +65,7 @@ const Education = () => {
               variant="outline"
               className="border-primary/30 bg-primary/10 text-primary font-medium"
             >
-              2nd Year (Running)
+              3rd Year (Running)
             </Badge>
           </div>
 
