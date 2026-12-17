@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRightIcon, ExternalLinkIcon } from "@/components/colorful-icons";
+import { ArrowRight } from "lucide-react";
+import { ExternalLinkIcon } from "@/components/colorful-icons";
 import { Project } from "../types/project";
 import { Button } from "./ui/button";
 import { Badge } from "./ui/badge";
@@ -70,11 +71,12 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
         <div className="flex items-center gap-3 mt-auto pt-4 border-t border-white/10">
           <Button
             asChild
-            className="tag-pill flex-1 h-10 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2"
+            variant="outline"
+            className="flex-1 h-10 rounded-xl border-primary/35 bg-primary/15 text-primary-fixed hover:bg-primary/25 hover:border-primary/60 hover:text-white text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2"
           >
             <Link href={`/projects/${project.slug}`}>
-              View Details
-              <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              <span>View Details</span>
+              <ArrowRight className="size-4 text-primary shrink-0 group-hover:translate-x-1 transition-transform duration-200" aria-hidden="true" />
             </Link>
           </Button>
           <Button

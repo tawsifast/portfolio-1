@@ -195,10 +195,20 @@ export function ChatIcon(props: IconProps) {
 
 export function ArrowRightIcon(props: IconProps) {
   return (
-    <StrokeIcon gradientId="icon-arrow-right" gradientFrom="#ffffff" gradientTo="#e2e8f0" {...props}>
-      <path d="M5 12h14" />
-      <path d="m12 5 7 7-7 7" />
-    </StrokeIcon>
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      {...props}
+    >
+      <g stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12h14" />
+        <path d="m12 5 7 7-7 7" />
+      </g>
+    </svg>
   );
 }
 
